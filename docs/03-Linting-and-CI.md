@@ -42,8 +42,8 @@ proven in a collection, where linter warnings become errors and nothing may depe
 | Pin | Home | Raised by |
 |---|---|---|
 | upstream submodules | `.gitmodules` | `update-pins.yml` (weekly), `make upgrade` |
-| Velociraptor release | `.github/workflows/requirements/velociraptor.txt` | `update-pins.yml`, `make upgrade` |
-| Python tooling | `.github/workflows/requirements/python.txt` | Dependabot (pip) |
+| Velociraptor release | `.github/requirements/velociraptor.txt` | `update-pins.yml`, `make upgrade` |
+| Python tooling | `.github/requirements/python.txt` | Dependabot (pip) |
 | GitHub Actions | the workflow files (SHA-pinned, `# vX.Y.Z` comment) | Dependabot (github-actions) |
 | pre-commit hooks | `.pre-commit-config.yaml` | `prek` / `pre-commit` autoupdate |
 | Go modules | `linter/go.mod` | Dependabot (gomod) |

@@ -11,7 +11,7 @@ updates:
         patterns:
           - "*"
   - package-ecosystem: pip
-    directory: /.github/workflows/requirements
+    directory: /.github/requirements
     schedule:
       interval: weekly
     cooldown:

@@ -11,7 +11,7 @@ cd "${repo_root}"
 git submodule sync --quiet --recursive
 git submodule update --remote --recursive --depth 1
 
-pin_file=".github/workflows/requirements/velociraptor.txt"
+pin_file=".github/requirements/velociraptor.txt"
 latest="$(git ls-remote --tags --refs https://github.com/Velocidex/velociraptor.git \
   | awk -F/ '{print $NF}' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)"
 latest="${latest#v}"

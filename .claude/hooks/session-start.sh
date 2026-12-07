@@ -10,5 +10,5 @@ fi
 cd "${CLAUDE_PROJECT_DIR}"
 git submodule sync --quiet --recursive
 git submodule update --init --recursive --depth 1
-python3 -m pip install --quiet --ignore-installed --requirement .github/workflows/requirements/python.txt
+python3 -m pip install --quiet --ignore-installed --requirement .github/requirements/python.txt
 scripts/velociraptor.sh > /dev/null
