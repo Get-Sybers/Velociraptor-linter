@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: .github/workflows/requirements/python.txt
+          cache-dependency-path: .github/requirements/python.txt
 
       - name: Install Python tooling
         run: make deps
@@ -57,7 +57,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/velociraptor
-          key: velociraptor-${{ runner.os }}-${{ hashFiles('.github/workflows/requirements/velociraptor.txt') }}
+          key: velociraptor-${{ runner.os }}-${{ hashFiles('.github/requirements/velociraptor.txt') }}
 
       - name: Build the Go linter
         run: make lint-bin

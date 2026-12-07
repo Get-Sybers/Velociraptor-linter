@@ -9,4 +9,4 @@
 - [ ] New or changed artefacts live under `Dev/`; nothing moves to `Prod/` without a collection proving it
 - [ ] Long-form documentation lives in a `doc<Name>.yml` companion, not in the artefact
 - [ ] Parameter hints say whether the value is a glob or a regex and that it is used verbatim
-- [ ] Pins changed only in their single home (`.github/workflows/requirements/`, `.gitmodules`)
+- [ ] Pins changed only in their single home (`.github/requirements/`, `.gitmodules`)

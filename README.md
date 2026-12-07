@@ -33,7 +33,8 @@ upstream/            shallow git submodules, the universe the linter resolves Ar
   velociraptor-docs/       the Artifact Exchange
   DetectRaptor/            DetectRaptor artefacts
 docs/                the standards (see below)
-.github/workflows/   ci.yml (the gate), update-pins.yml (weekly pin raise), requirements/ (the pin files)
+.github/workflows/   ci.yml (the gate), update-pins.yml (weekly pin raise)
+.github/requirements/ the pin files, outside workflows/ so the weekly raise can push them
 Makefile             the targets below
 ```
 
@@ -52,7 +53,7 @@ Dev/Client/Example/Windows/Registry/docRunKeys.yml    Example.Windows.Registry.R
 ```sh
 git clone --recurse-submodules --shallow-submodules <repo-url>
 cd Velociraptor-linter
-make deps      # PyYAML and yamllint, pinned in .github/workflows/requirements/python.txt
+make deps      # PyYAML and yamllint, pinned in .github/requirements/python.txt
 make conform   # yamllint, the Go linter, the verifier, the smoke (needs a Go toolchain)
 ```
 
