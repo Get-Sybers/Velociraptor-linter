@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"regexp"
 
-	"velociraptor-linter/model"
+	"github.com/Get-Sybers/Velociraptor-linter/linter/model"
 )
 
 var rePipeLit = regexp.MustCompile(`^.\|.$`)

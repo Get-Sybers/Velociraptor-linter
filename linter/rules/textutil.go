@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"velociraptor-linter/model"
+	"github.com/Get-Sybers/Velociraptor-linter/linter/model"
 )
 
 // VQL text helpers for masking string/comment literals and flattening nested

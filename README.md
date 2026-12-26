@@ -33,7 +33,7 @@ upstream/            shallow git submodules, the universe the linter resolves Ar
   velociraptor-docs/       the Artifact Exchange
   DetectRaptor/            DetectRaptor artefacts
 docs/                the standards (see below)
-.github/workflows/   ci.yml (the gate), update-pins.yml (weekly pin raise)
+.github/workflows/   ci.yml (the gate), update-pins.yml (weekly pin raise), scorecard.yml (OpenSSF scan)
 .github/requirements/ the pin files, outside workflows/ so the weekly raise can push them
 Makefile             the targets below
 ```
@@ -57,11 +57,12 @@ make deps      # PyYAML and yamllint, pinned in .github/requirements/python.txt
 make conform   # yamllint, the Go linter, the verifier, the smoke (needs a Go toolchain)
 ```
 
-`make conform` is the gate CI runs on every pull request and the one command to run locally.
+`make conform` is the one command to run locally. CI runs the same on every pull request, beside
+the checks that every repository takes from [BalrogsGate](https://github.com/Get-Sybers/BalrogsGate).
 On first use it downloads the pinned Velociraptor release into `.cache/`.
 
 | Target | What it does |
-|---|---|
+| --- | --- |
 | `make conform` | `yamllint`, `lint`, `lint-test`, `verify`, `smoke`, in that order |
 | `make yamllint` | YAML style, strict, from `.yamllint` |
 | `make lint` | the Go linter (`linter/`): naming, layout, must-haves, parameters, comment-free VQL, outputs, logging, dependency resolution, Dev/Prod rules |
@@ -76,11 +77,11 @@ On first use it downloads the pinned Velociraptor release into `.cache/`.
 ## Documentation
 
 | Document | What it is |
-|---|---|
+| --- | --- |
 | [docs/01-VQL-Standards.md](docs/01-VQL-Standards.md) | the standard every artefact follows, with the linter's rule table |
 | [docs/02-Velociraptor-Style-Guide.md](docs/02-Velociraptor-Style-Guide.md) | the style extrapolated from Velociraptor's bundled artefacts and upstream's writing tips |
 | [docs/03-Linting-and-CI.md](docs/03-Linting-and-CI.md) | the gate, the pins and the CI that run it |
 
 ## License
 
-No license is set yet. Add one (for example Apache-2.0) before publishing.
+Apache-2.0: [LICENSE](LICENSE). The submodules under `upstream/` keep the licences of their authors.

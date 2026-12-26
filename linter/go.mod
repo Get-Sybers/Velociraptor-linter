@@ -1,6 +1,6 @@
-module velociraptor-linter
+module github.com/Get-Sybers/Velociraptor-linter/linter
 
-go 1.25.0
+go 1.27.5
 
 require (
 	gopkg.in/yaml.v3 v3.0.1

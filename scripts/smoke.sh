@@ -36,14 +36,26 @@ expect=""
 update=""
 while [ "$#" -gt 0 ]; do
   case "$1" in
-    --host) hosts+=("$2"); shift ;;
-    --root) roots+=("$2"); shift ;;
-    --filter) filter="$2"; shift ;;
+    --host)
+      hosts+=("$2"); shift
+      ;;
+    --root)
+      roots+=("$2"); shift
+      ;;
+    --filter)
+      filter="$2"; shift
+      ;;
     --verbose) verbose=1 ;;
     --strict) strict=1 ;;
-    --expect) expect="$2"; shift ;;
-    --update-expected) update="$2"; shift ;;
-    *) echo "smoke.sh: unknown argument $1" >&2; exit 2 ;;
+    --expect)
+      expect="$2"; shift
+      ;;
+    --update-expected)
+      update="$2"; shift
+      ;;
+    *)
+      echo "smoke.sh: unknown argument $1" >&2; exit 2
+      ;;
   esac
   shift
 done
@@ -54,8 +66,8 @@ done
 # client artefact the repository ships without naming any one of them. When
 # the trees hold none, match nothing (there is nothing to smoke).
 if [ -z "${filter}" ]; then
-  names="$( for r in "${roots[@]}"; do [ -d "${r}" ] && grep -rh '^name:' "${r}" 2>/dev/null || true; done \
-    | sed -E 's/^name:[[:space:]]*//; s/["'"'"']//g' | sort -u )"
+  names="$(for r in "${roots[@]}"; do [ -d "${r}" ] && grep -rh '^name:' "${r}" 2> /dev/null || true; done \
+    | sed -E 's/^name:[[:space:]]*//; s/["'"'"']//g' | sort -u)"
   if [ -n "${names}" ]; then
     alt="$(printf '%s' "${names}" | paste -sd'|' -)"
     filter="^(${alt})$"
@@ -73,7 +85,7 @@ fi
 cache=".cache/smoke"
 defs="${cache}/definitions"
 scripts/definitions.sh "${defs}" "${roots[@]}"
-harness="$(grep -v '^--' tests/smoke/harness.vql)"  # the CLI would read a leading VQL comment as a flag
+harness="$(grep -v '^--' tests/smoke/harness.vql)" # the CLI would read a leading VQL comment as a flag
 report="${cache}/status.txt"
 mkdir -p "${cache}/hosts"
 : > "${report}"
@@ -86,9 +98,9 @@ build_host() {
   mkdir -p "${root}/C" "${root}/rootfs" "${root}/registry"
   grep -v '^#' tests/smoke/files.txt | awk -F'\t' -v h="${host}" '$1 == h' \
     | while IFS=$'\t' read -r _ dest src; do
-        mkdir -p "${root}/$(dirname "${dest}")"
-        cp "${testdata}/${src}" "${root}/${dest}"
-      done
+      mkdir -p "${root}/$(dirname "${dest}")"
+      cp "${testdata}/${src}" "${root}/${dest}"
+    done
 }
 
 # Turn one host's log into status lines: host, status, artefact, detail.
@@ -192,7 +204,7 @@ fi
 # then a summary per host and the artefacts no host ran. A failure counts
 # against the run when the artefact is in Prod/ (by name), the harness
 # itself failed, or --strict is set; otherwise it is reported.
-prod_names=" $( { grep -rh '^name:' Prod 2>/dev/null || true; } | sed -E 's/^name:[[:space:]]*//; s/["'"'"']//g' | tr '\n' ' ') "
+prod_names=" $({ grep -rh '^name:' Prod 2> /dev/null || true; } | sed -E 's/^name:[[:space:]]*//; s/["'"'"']//g' | tr '\n' ' ') "
 failed=0
 reported=0
 tools_seen=""
@@ -215,12 +227,17 @@ while IFS=$'\t' read -r host status artefact detail; do
       fi
       if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
         echo "::${level} title=smoke ${host}::${artefact}: ${detail}"
-      fi ;;
+      fi
+      ;;
     skipped-tool)
       case " ${tools_seen} " in
         *" ${artefact} "*) ;;
-        *) tools_seen="${tools_seen} ${artefact}"; echo "skipped ${artefact}: ${detail}" ;;
-      esac ;;
+        *)
+          tools_seen="${tools_seen} ${artefact}"
+          echo "skipped ${artefact}: ${detail}"
+          ;;
+      esac
+      ;;
     *) [ "${verbose}" -eq 1 ] && echo "${status}  ${artefact} [${host}]" ;;
   esac
 done < "${report}"

@@ -77,10 +77,10 @@ collected. The doc companion says so.
 
 ## 4. Must, must not, should
 
-**Every artefact has**
+**Every artefact has:**
 
 | Field | Rule |
-|---|---|
+| --- | --- |
 | `name` | matches the path; not an upstream name |
 | `author` | a consistent string for your own work (e.g. `<Org> - <Person>`), the original author for an adapted one |
 | `description` | a lead sentence first; at most 12 lines and 1,000 characters |
@@ -91,10 +91,10 @@ collected. The doc companion says so.
 | `required_permissions` | every permission the verifier reports (`EXECVE`, ...) |
 | `_Source` | projected by every wrapper and bundle source (see Outputs) |
 
-**Never**
+**Never:**
 
 | Item | Why |
-|---|---|
+| --- | --- |
 | comments in YAML or VQL | prose belongs in the companion; the one exception is `// linter: <rule>:<subject>` |
 | `reports`, `references`, `queries` | deprecated or aliased upstream; use `reference` and `query` |
 | a file over 100,000 bytes | the verifier reads no more |
@@ -120,7 +120,7 @@ need no default.
 **The suffix fixes the type.**
 
 | Name ends in | `type` | Value |
-|---|---|---|
+| --- | --- | --- |
 | `Regex` | `regex` | one complete regular expression |
 | `Glob` | *(omitted)* | one complete glob |
 | `Globs` | `csv` (`Glob` column) or `json_array` | several complete globs, one per row |
@@ -148,7 +148,7 @@ introduced by `e.g.`, normally the default:
 > Regex matched against the service image path; the full expression is used verbatim (add your
 > own anchors and flags). No quotes; add (?i) for case-insensitive and anchors as needed, e.g.
 > `(?i)^(admin|svc.*)$`.
-
+>
 > Globs, one per row, of the registry keys holding archive history; each full pattern,
 > wildcards included, is used verbatim. Quote a row only when it contains a comma; ** recurses,
 > e.g. `HKEY_USERS\*\Software\7-Zip\**`.
@@ -231,7 +231,7 @@ is `GitUserName`. Use upstream's name for upstream's thing, so results from diff
 join without renaming:
 
 | Thing | Column |
-|---|---|
+| --- | --- |
 | a path on the endpoint | `OSPath` (never `FullPath`, `Path` or `File`) |
 | file times | `Mtime`, `Atime`, `Ctime`, `Btime` |
 | size in bytes | `Size` |
@@ -315,7 +315,7 @@ picker; because it is `NOTEBOOK` it never appears in a client collection list.
 `Dev/` holds everything waiting to be proven, `Prod/` everything proven in a collection.
 
 | | `Dev/` | `Prod/` |
-|---|---|---|
+| --- | --- | --- |
 | errors | fail the gate | fail the gate |
 | warnings (VS006, VS009, VS022, VS034, VS037, VS038, VS039, VS050 to VS053, VS060 to VS062) | reported | fail the gate |
 | smoke failure (an error logged on a smoke host) | reported | fail the gate |
@@ -375,7 +375,7 @@ scripts/velociraptor.sh --definitions Dev/Client artifacts collect <Name> --form
 ## Appendix: linter rules
 
 | Rule | Severity | Checks |
-|---|---|---|
+| --- | --- | --- |
 | VS001 | error | YAML parses; top level is a mapping |
 | VS002 | error | path is `Dev\|Prod/Client\|Server\|Notebooks/…`; artefacts `.yaml`, companions `doc*.yml` |
 | VS003 | error | `name` matches the path |

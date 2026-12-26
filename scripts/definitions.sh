@@ -29,9 +29,9 @@ fi
 copy_defs() {
   (cd "$1" && find . -type f \( -name '*.yaml' -o -name '*.yml' \) -print0) \
     | while IFS= read -r -d '' f; do
-        mkdir -p "$2/$(dirname "${f}")"
-        cp "$1/${f}" "$2/${f}"
-      done
+      mkdir -p "$2/$(dirname "${f}")"
+      cp "$1/${f}" "$2/${f}"
+    done
 }
 
 rm -rf "${out}"
@@ -40,7 +40,7 @@ copy_defs "${upstream_defs}" "${out}/0-upstream"
 n=1
 for d in "${dirs[@]}"; do
   if [ -d "${d}" ]; then
-    copy_defs "${d}" "${out}/${n}-$(basename "${d}" | tr 'A-Z' 'a-z')"
+    copy_defs "${d}" "${out}/${n}-$(basename "${d}" | tr '[:upper:]' '[:lower:]')"
   fi
   n=$((n + 1))
 done

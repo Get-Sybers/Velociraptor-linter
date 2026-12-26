@@ -1,5 +1,6 @@
-# Tool cache populated by scripts/velociraptor.sh (pinned binary) and make.
+# Tool caches: lychee, and the one populated by scripts/velociraptor.sh (pinned binary) and make.
 .cache/
+.lycheecache
 # Python
 __pycache__/
 *.pyc

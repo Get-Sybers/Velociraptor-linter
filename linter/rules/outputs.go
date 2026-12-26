@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"velociraptor-linter/model"
+	"github.com/Get-Sybers/Velociraptor-linter/linter/model"
 )
 
 func isBundle(name string) bool {

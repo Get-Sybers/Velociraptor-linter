@@ -16,3 +16,21 @@ indent_style = tab
 
 [*.md]
 trim_trailing_whitespace = false
+indent_size = unset
+
+[.gitmodules]
+indent_style = tab
+
+[LICENSE]
+indent_size = unset
+
+# [[shell]] is shfmt's own name for every file that is a shell script.
+[[shell]]
+indent_style = space
+indent_size = 2
+binary_next_line = true
+switch_case_indent = true
+space_redirects = true
+
+[*.go]
+indent_style = tab
