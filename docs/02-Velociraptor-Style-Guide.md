@@ -25,7 +25,7 @@ turns this guide into enforced rules.
 ## What the corpus does
 
 | Convention | Measurement |
-|---|---|
+| --- | --- |
 | Field order | `name, description, [type], parameters, sources`; `author` after `name`, `reference` after `description` |
 | Name shape | three segments in 369 of 423: `<OS>.<Category>.<Name>` |
 | `type` | omitted in about half (defaults to CLIENT); upper case otherwise |
@@ -73,7 +73,7 @@ imports. Both read at most 100,000 bytes per artefact.
 ## Where this guide departs
 
 | Topic | Corpus | This repository |
-|---|---|---|
+| --- | --- | --- |
 | Comments in VQL | common, recommended | forbidden except `// linter:` directives; the prose lives in the doc companion |
 | Documentation | long descriptions | a lead paragraph in the artefact, the rest in a `.Doc` NOTEBOOK companion |
 | `type` | often omitted | always explicit; the directory and the GUI filter depend on it |

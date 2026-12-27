@@ -16,12 +16,15 @@ fetches the pinned version if needed).
 
 ## Continuous integration
 
-- `.github/workflows/ci.yml` runs `make yamllint` in one job and `make lint-bin`, `make lint`,
-  `make lint-test`, `make verify` and `make smoke` in another, on every pull request and
-  push to `main`. `all_green` is the one status check branch protection needs.
-- `.pre-commit-config.yaml` runs yamllint, gitleaks, the linter and the verifier on staged
-  artefacts (`prek install` or `pre-commit install`). Its rev pins are the single source of
-  linter versions.
+- `.github/workflows/ci.yml` runs on every pull request and push to `main`. The jobs `lint`,
+  `docs` and `go` are [BalrogsGate's](https://github.com/Get-Sybers/BalrogsGate), as in every
+  repository: the hooks, secrets in the whole history, the share of comments, Markdown, links
+  and spelling, then the Go module under `linter/`. `verify` runs `make lint-bin`, `make lint`,
+  `make lint-test`, `make verify` and `make smoke`. A change that neither `go` nor `verify`
+  depends on leaves both out. `all_green` is the one status check branch protection needs.
+- `.pre-commit-config.yaml` holds the hooks that every repository runs, and the linter and the
+  verifier for staged artefacts (`prek install`). Its rev pins are the single source of linter
+  versions; the configuration of the tools is under `.github/`.
 - `.claude/hooks/session-start.sh` gives Claude Code cloud sessions the submodules, Python
   tooling and pinned binary, so `make conform` works from the first turn.
 
@@ -40,12 +43,13 @@ proven in a collection, where linter warnings become errors and nothing may depe
 ## Pins, each with one home
 
 | Pin | Home | Raised by |
-|---|---|---|
+| --- | --- | --- |
 | upstream submodules | `.gitmodules` | `update-pins.yml` (weekly), `make upgrade` |
 | Velociraptor release | `.github/requirements/velociraptor.txt` | `update-pins.yml`, `make upgrade` |
 | Python tooling | `.github/requirements/python.txt` | Dependabot (pip) |
 | GitHub Actions | the workflow files (SHA-pinned, `# vX.Y.Z` comment) | Dependabot (github-actions) |
-| pre-commit hooks | `.pre-commit-config.yaml` | `prek` / `pre-commit` autoupdate |
+| pre-commit hooks | `.pre-commit-config.yaml` | Dependabot (pre-commit) |
+| BalrogsGate | the `uses:` lines of `ci.yml` (release tag) | Dependabot (github-actions) |
 | Go modules | `linter/go.mod` | Dependabot (gomod) |
 
 `update-pins.yml` runs `make upgrade` weekly — raising the submodules to the tip of their

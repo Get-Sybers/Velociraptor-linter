@@ -3,7 +3,7 @@ package rules
 import (
 	"fmt"
 
-	"velociraptor-linter/model"
+	"github.com/Get-Sybers/Velociraptor-linter/linter/model"
 )
 
 // VS085 — a VQL block that does not parse. The AST rules only inspect blocks the

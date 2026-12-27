@@ -7,7 +7,8 @@ import (
 	"strings"
 
 	"gopkg.in/yaml.v3"
-	"velociraptor-linter/model"
+
+	"github.com/Get-Sybers/Velociraptor-linter/linter/model"
 )
 
 var (
@@ -88,7 +89,7 @@ func vs006(a *model.Artefact, cx *Context) []model.Finding {
 	return out
 }
 
-// VS008 — no YAML comments; reports the real line. The serialized form guards
+// VS008 — no YAML comments; reports the real line. The serialised form guards
 // against flagging a `#` line that is actually data (e.g. a markdown heading in
 // a doc template).
 func init() { register(vs008) }

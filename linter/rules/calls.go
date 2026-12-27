@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"velociraptor-linter/model"
+	"github.com/Get-Sybers/Velociraptor-linter/linter/model"
 )
 
 // VS024/VS025/VS040/VS083 — the shared Artifact.X() call-site walk. Uses the

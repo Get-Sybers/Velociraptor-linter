@@ -1,57 +1,94 @@
+---
+# BalrogsGate's lint and docs tiers and its Go gate, which every repository calls, and
+# `verify`: everything the pinned Velociraptor release checks. `verify` checks out the
+# upstream submodules, the universe the linter resolves calls against, and runs the same
+# `make` targets a contributor runs locally. `all_green` is the one check to require.
 name: CI
-
-# The pull-request gate: yamllint, then the Go linter plus everything the pinned
-# Velociraptor release checks (the verifier and the smoke). Every job checks out
-# the upstream submodules recursively (the dependency universe) and runs the same
-# `make` targets a contributor runs locally. `all_green` is the one status check
-# branch protection requires. The Go toolchain is provided by the runner (with
-# GOTOOLCHAIN=auto fetching the pinned version if needed).
 
 on:
   pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
   push:
-    branches: [main]
+    branches:
+      - main
+  merge_group:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: none
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-changes.yml@v0.8.0
+    permissions:
+      contents: read
+    with:
+      # What neither `go` nor `verify` depends on: configuration the lint tier reads on
+      # every event, and files nothing runs. Every other change runs both.
+      not-needed: |
+        .editorconfig
+        .gitattributes
+        .gitignore
+        .yamllint
+        .claude/*
+        .github/.gitleaks.toml
+        .github/dependabot.yml
+        .github/pinact.yaml
+        .github/zizmor.yml
+
   lint:
-    name: yamllint
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 1
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-lint.yml@v0.8.0
+    permissions:
+      contents: read
+    with:
+      must-have: ".golangci.yml Makefile .github/pull_request_template.md .github/pinact.yaml .github/zizmor.yml"
+      # `verify` runs what the last two run, with the submodules at hand.
+      skip-hooks: no-commit-to-branch,markdownlint-cli2,golangci-lint-config-verify,lint,velociraptor-verify
 
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.13"
-          cache: pip
-          cache-dependency-path: .github/requirements/python.txt
+  docs:
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-docs.yml@v0.8.0
+    permissions:
+      contents: read
 
-      - name: Install Python tooling
-        run: make deps
-
-      - name: YAML style
-        run: make yamllint
+  go:
+    needs:
+      - changes
+      - lint
+      - docs
+    # Runs unless the plan said in so many words that it is not needed.
+    if: needs.changes.outputs.run != 'false'
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-go.yml@v0.8.0
+    permissions:
+      contents: read
 
   verify:
     name: lint, verify, smoke
+    needs:
+      - changes
+      - lint
+      - docs
+    if: needs.changes.outputs.run != 'false'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
       - name: Checkout with submodules
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Cache the pinned Velociraptor binary
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -74,17 +111,33 @@ jobs:
       - name: Smoke, every artefact on every host
         run: make smoke
 
+  verdict:
+    if: ${{ always() }}
+    needs:
+      - changes
+      - lint
+      - docs
+      - go
+      - verify
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-all-green.yml@v0.8.0
+    permissions:
+      contents: none
+    with:
+      results: ${{ toJSON(needs) }}
+      # Only a plan that said `false` lets the gates off.
+      not-needed: ${{ needs.changes.outputs.run == 'false' && 'go verify' || '' }}
+
   all_green:
     name: all_green
     if: ${{ always() }}
-    needs: [lint, verify]
+    needs:
+      - verdict
     runs-on: ubuntu-24.04
+    permissions:
+      contents: none
+    timeout-minutes: 2
     steps:
-      - name: Fail when any required job failed or was cancelled
-        run: |
-          set -euo pipefail
-          results='${{ join(needs.*.result, ' ') }}'
-          echo "job results: ${results}"
-          case "${results}" in
-            *failure* | *cancelled*) exit 1 ;;
-          esac
+      - name: The verdict passed
+        env:
+          VERDICT: ${{ needs.verdict.result }}
+        run: test "$VERDICT" = success

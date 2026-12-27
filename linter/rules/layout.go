@@ -1,6 +1,6 @@
 package rules
 
-import "velociraptor-linter/model"
+import "github.com/Get-Sybers/Velociraptor-linter/linter/model"
 
 // VS001 — YAML parses and the top level is a mapping.
 func init() { register(vs001) }

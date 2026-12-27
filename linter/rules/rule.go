@@ -2,7 +2,7 @@
 // the CLI runs model.Load on every artefact and applies All() to each.
 package rules
 
-import "velociraptor-linter/model"
+import "github.com/Get-Sybers/Velociraptor-linter/linter/model"
 
 // UDef is a universe entry: an upstream artefact's parameters and gate count.
 type UDef struct {

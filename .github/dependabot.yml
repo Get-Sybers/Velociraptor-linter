@@ -1,15 +1,36 @@
+---
+# Grouped pull requests, seven days after a release. BalrogsGate is taken the day after its own.
 version: 2
 updates:
   - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 7
+      exclude:
+        - Get-Sybers/BalrogsGate*
+    groups:
+      # Every `uses:` line of BalrogsGate in one pull request, apart from the rest.
+      balrogsgate:
+        patterns:
+          - Get-Sybers/BalrogsGate*
+      github-actions:
+        patterns:
+          - "*"
+
+  # The versions of the hooks in .pre-commit-config.yaml.
+  - package-ecosystem: pre-commit
     directory: /
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
     groups:
-      actions:
+      hooks:
         patterns:
           - "*"
+
   - package-ecosystem: pip
     directory: /.github/requirements
     schedule:
@@ -20,6 +41,7 @@ updates:
       python:
         patterns:
           - "*"
+
   - package-ecosystem: gomod
     directory: /linter
     schedule:

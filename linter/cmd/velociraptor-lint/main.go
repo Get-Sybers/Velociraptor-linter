@@ -18,8 +18,9 @@ import (
 	"strings"
 
 	"gopkg.in/yaml.v3"
-	"velociraptor-linter/model"
-	"velociraptor-linter/rules"
+
+	"github.com/Get-Sybers/Velociraptor-linter/linter/model"
+	"github.com/Get-Sybers/Velociraptor-linter/linter/rules"
 )
 
 func main() {

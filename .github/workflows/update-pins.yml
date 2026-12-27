@@ -1,3 +1,4 @@
+---
 name: Update pins
 
 # Weekly raise of every pin this repository owns: the three upstream
@@ -22,7 +23,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout with submodules
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        # The last step pushes the raise with the token that the checkout keeps.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
         with:
           submodules: recursive
           fetch-depth: 1
@@ -42,9 +44,11 @@ jobs:
 
       - name: Commit and push update branch
         id: push_updates
+        env:
+          BASE: ${{ github.event.repository.default_branch }}
         run: |
           branch="chore-update-pins"
-          base="${{ github.event.repository.default_branch }}"
+          base="${BASE}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "${branch}"
@@ -82,7 +86,7 @@ jobs:
             git push origin --delete "${branch}"
             git push origin "${branch}"
           fi
-          echo "pr_url=https://github.com/${{ github.repository }}/compare/${base}...${branch}?expand=1" >> "${GITHUB_OUTPUT}"
+          echo "pr_url=https://github.com/${GITHUB_REPOSITORY}/compare/${base}...${branch}?expand=1" >> "${GITHUB_OUTPUT}"
 
       - name: Show manual pull request URL
         if: steps.push_updates.outputs.pr_url != ''
