@@ -45,8 +45,8 @@ proven in a collection, where linter warnings become errors and nothing may depe
 | Pin | Home | Raised by |
 | --- | --- | --- |
 | upstream submodules | `.gitmodules` | `update-pins.yml` (weekly), `make upgrade` |
-| Velociraptor release | `.github/requirements/velociraptor.txt`, the checksum of each archive in `velociraptor.sha256` | `update-pins.yml`, `make upgrade` |
-| Python tooling | `.github/requirements/python.in`, compiled into `python.txt` with every checksum | Dependabot (uv) |
+| Velociraptor release | `requirements/velociraptor.txt`, the checksum of each archive in `velociraptor.sha256` | `update-pins.yml`, `make upgrade` |
+| Python tooling | `requirements/python.in`, compiled into `python.txt` with every checksum | Dependabot (uv) |
 | GitHub Actions | the workflow files (SHA-pinned, `# vX.Y.Z` comment) | Dependabot (github-actions) |
 | pre-commit hooks | `.pre-commit-config.yaml` | Dependabot (pre-commit) |
 | BalrogsGate | the `uses:` lines of `ci.yml` (release tag) | Dependabot (github-actions) |
