@@ -5,7 +5,7 @@
 PY ?= python3
 VR := scripts/velociraptor.sh
 ARTEFACTS := Dev Prod
-REQ := .github/requirements/python.txt
+REQ := requirements/python.txt
 DEFS := .cache/definitions
 LINT := .cache/velociraptor-lint
 UNIVERSE := .cache/universe.jsonl

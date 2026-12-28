@@ -32,7 +32,7 @@ updates:
           - "*"
 
   - package-ecosystem: uv
-    directory: /.github/requirements
+    directory: /requirements
     schedule:
       interval: weekly
     cooldown:

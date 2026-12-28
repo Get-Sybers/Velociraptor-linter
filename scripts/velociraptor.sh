@@ -5,15 +5,15 @@
 #   scripts/velociraptor.sh artifacts verify Dev Prod
 #
 # The version pin lives in exactly one place:
-# .github/requirements/velociraptor.txt, and the checksum of each archive
+# requirements/velociraptor.txt, and the checksum of each archive
 # beside it in velociraptor.sha256 (both raised by scripts/upgrade.sh).
 # Binaries are cached under .cache/velociraptor/ (gitignored); CI caches the
 # same directory keyed on the pin file.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-pin_file="${repo_root}/.github/requirements/velociraptor.txt"
-sums_file="${repo_root}/.github/requirements/velociraptor.sha256"
+pin_file="${repo_root}/requirements/velociraptor.txt"
+sums_file="${repo_root}/requirements/velociraptor.sha256"
 version="$(tr -d '[:space:]' < "${pin_file}")"
 cache_dir="${VELOCIRAPTOR_CACHE:-${repo_root}/.cache/velociraptor}"
 

@@ -12,7 +12,7 @@ cd "${repo_root}"
 git submodule sync --quiet --recursive
 git submodule update --remote --recursive --depth 1
 
-pin_file=".github/requirements/velociraptor.txt"
+pin_file="requirements/velociraptor.txt"
 latest="$(git ls-remote --tags --refs https://github.com/Velocidex/velociraptor.git \
   | awk -F/ '{print $NF}' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)"
 latest="${latest#v}"
@@ -28,7 +28,7 @@ if [ -n "${latest}" ] && [ "${latest}" != "$(tr -d '[:space:]' < "${pin_file}")"
     sums+="${sum}  ${asset}"$'\n'
   done
   rm -f "${archive}"
-  printf '%s' "${sums}" > .github/requirements/velociraptor.sha256
+  printf '%s' "${sums}" > requirements/velociraptor.sha256
   printf '%s\n' "${latest}" > "${pin_file}"
 fi
 
