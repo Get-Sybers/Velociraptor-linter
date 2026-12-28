@@ -1,0 +1,6 @@
+--only-binary :all:
+# yamllint for `make yamllint` (PyYAML is its dependency). Exact pins only.
+# python.txt is compiled from this file, with the command at its top, and holds
+# every package with its checksums. Dependabot (uv) raises both weekly.
+PyYAML==6.0.5
+yamllint==1.38.0

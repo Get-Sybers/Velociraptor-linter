@@ -31,7 +31,7 @@ updates:
         patterns:
           - "*"
 
-  - package-ecosystem: pip
+  - package-ecosystem: uv
     directory: /.github/requirements
     schedule:
       interval: weekly

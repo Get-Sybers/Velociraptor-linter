@@ -16,7 +16,7 @@ REFERENCE := upstream/velociraptor/docs/references/vql.yaml
 conform: yamllint lint lint-test verify smoke
 
 deps:
-	$(PY) -m pip install --quiet --ignore-installed --requirement $(REQ)
+	$(PY) -m pip install --quiet --ignore-installed --require-hashes --requirement $(REQ)
 
 tools:
 	@$(VR) > /dev/null

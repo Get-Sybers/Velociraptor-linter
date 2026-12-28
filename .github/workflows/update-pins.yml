@@ -64,14 +64,14 @@ jobs:
           fi
           changed="$( { git diff HEAD --name-only; git ls-files --others --exclude-standard; } | sort -u)"
           unexpected="$(printf '%s\n' "${changed}" \
-            | grep -Ev '^$|^(\.github/requirements/velociraptor\.txt|\.gitmodules|upstream($|/))' || true)"
+            | grep -Ev '^$|^(\.github/requirements/velociraptor\.(txt|sha256)|\.gitmodules|upstream($|/))' || true)"
           if [ -n "${unexpected}" ]; then
             echo "Unexpected changes outside managed pin paths:"
             echo "${unexpected}"
             git status --short
             exit 1
           fi
-          git add .github/requirements/velociraptor.txt .gitmodules upstream
+          git add .github/requirements/velociraptor.txt .github/requirements/velociraptor.sha256 .gitmodules upstream
           if git diff --cached --quiet; then
             echo "No pin updates found."
             echo "pr_url=" >> "${GITHUB_OUTPUT}"
