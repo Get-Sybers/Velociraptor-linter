@@ -5,6 +5,12 @@ All notable changes to this repository are recorded in this file. The format fol
 
 ## [Unreleased]
 
+### Security
+
+- The Velociraptor binary is held to a checksum before it runs: `.github/requirements/velociraptor.sha256` has one for
+  each system. The weekly raise writes them with the version.
+- The Python tooling is installed from a list with the checksum of every package.
+
 ### Added
 
 - The licence: Apache-2.0.
