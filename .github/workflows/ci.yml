@@ -29,7 +29,7 @@ concurrency:
 
 jobs:
   changes:
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-changes.yml@v0.8.0
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-changes.yml@v0.9.0
     permissions:
       contents: read
     with:
@@ -47,7 +47,7 @@ jobs:
         .github/zizmor.yml
 
   lint:
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-lint.yml@v0.8.0
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-lint.yml@v0.9.0
     permissions:
       contents: read
     with:
@@ -56,7 +56,7 @@ jobs:
       skip-hooks: no-commit-to-branch,markdownlint-cli2,golangci-lint-config-verify,lint,velociraptor-verify
 
   docs:
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-docs.yml@v0.8.0
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-docs.yml@v0.9.0
     permissions:
       contents: read
 
@@ -67,7 +67,7 @@ jobs:
       - docs
     # Runs unless the plan said in so many words that it is not needed.
     if: needs.changes.outputs.run != 'false'
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-go.yml@v0.8.0
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-go.yml@v0.9.0
     permissions:
       contents: read
 
@@ -119,7 +119,7 @@ jobs:
       - docs
       - go
       - verify
-    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-all-green.yml@v0.8.0
+    uses: Get-Sybers/BalrogsGate/.github/workflows/reusable-all-green.yml@v0.9.0
     permissions:
       contents: none
     with:
